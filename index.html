@@ -3,111 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Суфлёр: когда мой выход</title>
+<title>Рождественская история</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e1a15;--panel:#15261f;--line:#24392f;--ink:#f3eee2;--dim:#9fb1a7;--red:#e5402c;--gold:#f2c14e;--pine:#2f6b4f}
+:root{color-scheme:dark;--bg:#0e1a15;--panel:#15261f;--line:#24392f;--ink:#f3eee2;--dim:#9fb1a7;--gold:#f2c14e;--pine:#2f6b4f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;background:var(--panel)}
-button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:190px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 14px;background:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:8px 0 6px;font-weight:800}
-.sub{color:var(--dim);margin:0 0 18px}
-#pick .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-#pick .grid button{text-align:left;background:var(--panel);border:1px solid var(--line);padding:12px}
-#pick .grid button b{display:block}
-#pick .grid button span{color:var(--dim);font-size:14px}
-#pick .grid button.me{border-color:var(--gold)}
-#stage{display:none}
-.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.top .who{flex:1;font-weight:600}
-#status{margin:12px 0;border-radius:20px;padding:20px;background:var(--panel);transition:background .2s}
-#status .big{font-size:clamp(30px,8vw,52px);font-weight:800;line-height:1.05}
-#status .small{color:var(--dim);margin-top:6px}
-#status.ready{background:#5a4512}
-#status.go{background:var(--red);animation:pulse .6s infinite alternate}
-#status.go .small,#status.ready .small{color:var(--ink)}
-@keyframes pulse{to{background:#ff7a3a}}
-@media(prefers-reduced-motion:reduce){#status.go{animation:none}}
-.cue{margin-top:14px;font-size:17px}
-.cue div{padding:6px 0;border-top:1px solid rgba(255,255,255,.15)}
-.cue i{font-style:normal;font-weight:600;opacity:.8}
-.cue .mine{font-weight:600;color:var(--gold)}
-#status.go .cue .mine{color:#fff}
-.ctrls{display:flex;gap:8px;flex-wrap:wrap}
-#heard{color:var(--dim);font-size:14px;min-height:22px;margin:8px 0;overflow-wrap:anywhere}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:8px 0 14px;font-weight:800}
 details{background:var(--panel);border-radius:12px;padding:10px 14px;margin:10px 0}
 summary{cursor:pointer;min-height:28px}
 .opt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
 select{font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
-input[type=checkbox]{width:22px;height:22px}
-#script{margin-top:14px}
-#script p{margin:0;padding:8px 10px;border-radius:8px;cursor:pointer}
-#script p.dir{color:var(--dim);font-size:14px;font-style:italic}
-#script p.sc{font-weight:800;font-size:20px;margin-top:18px;cursor:default}
-#script p b{color:var(--dim);font-weight:600;margin-right:6px}
-#script p.mine{background:#3a2f10}
-#script p.mine b{color:var(--gold)}
-#script p.cur{outline:2px solid var(--pine);background:#1d3a2c}
-#snd{background:var(--panel);border-radius:12px;padding:12px 14px;margin:10px 0}
-#snd .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#snd .row button{background:var(--bg)}
-#snd #sndplay{background:var(--pine);font-weight:600;flex:1 1 130px}
-#sndtime{font-variant-numeric:tabular-nums;font-size:15px}
-#sndseek{display:block;width:100%;height:36px;accent-color:var(--gold)}
-body.snd #stage{padding-bottom:190px}
-body.snd #snd{position:fixed;z-index:5;left:max(8px,calc(50% - 372px));right:max(8px,calc(50% - 372px));bottom:env(safe-area-inset-bottom);margin:0 0 8px;border:1px solid var(--line);box-shadow:0 -6px 24px #0009}
-body.snd #snd .opt{margin:4px 0 0;font-size:14px;flex-wrap:nowrap}
-body.snd #script [data-t]:hover{text-decoration:underline dotted;text-underline-offset:4px}
-body.snd #script .ph{background:var(--gold);color:#1a1405;border-radius:4px;box-shadow:0 0 0 3px var(--gold)}
-body.snd #script p.nr{opacity:.55}
-body.snd #script p.nr::after{content:" · нет в записи";font-size:13px;color:var(--dim)}
-.note{color:var(--dim);font-size:14px}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+.note,#tglog{color:var(--dim);font-size:14px}
+#sndmsg:empty{display:none}
+#tglog{max-height:160px;overflow-y:auto}
 #tgsubs div{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}#tgsubs span{flex:1}#tgsubs button{min-height:36px;padding:4px 12px}
+#script p{margin:0;padding:8px 10px;border-radius:8px}
+#script p[data-i]{cursor:pointer}
+#script p[data-i]:hover{background:var(--panel)}
+#script p.dir{color:var(--dim);font-size:14px;font-style:italic}
+#script p.sc{font-weight:800;font-size:20px;margin-top:18px}
+#script b{color:var(--dim);font-weight:600;margin-right:6px}
+#script p.cur{outline:2px solid var(--pine);background:#1d3a2c}
+#script .ph{background:var(--gold);color:#1a1405;border-radius:4px;box-shadow:0 0 0 3px var(--gold)}
+#script p.nr{opacity:.55}
+#script p.nr::after{content:" · нет в записи";font-size:13px;color:var(--dim)}
+#snd{position:fixed;z-index:5;left:max(8px,calc(50% - 372px));right:max(8px,calc(50% - 372px));bottom:calc(8px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 -6px 24px #0009}
+#snd .row{display:flex;gap:8px;align-items:center}
+#sndplay{background:var(--pine);font-weight:600;flex:1}
+#sndtime{font-variant-numeric:tabular-nums;font-size:15px;margin-left:auto;white-space:nowrap}
+#sndseek{display:block;width:100%;height:36px;accent-color:var(--gold)}
+#snd .opt{margin:0;font-size:14px;flex-wrap:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <section id="pick">
-    <h1>Когда мой выход?</h1>
-    <p class="sub">Рождественская история. Выбери свою роль — суфлёр идёт по дорожке спектакля и подаст сигнал перед твоей репликой.</p>
-    <div class="grid" id="roles"></div>
-  </section>
-
-  <section id="stage">
-    <div class="top">
-      <div class="who" id="who"></div>
-      <button id="back">Сменить роль</button>
-    </div>
-    <div id="status">
-      <div class="big" id="big">Нажми «Играть»</div>
-      <div class="small" id="small"></div>
-      <div class="cue" id="cue"></div>
-    </div>
-    <div class="ctrls">
-      <button id="prev">◀ Назад</button>
-      <button id="next">Дальше ▶</button>
-    </div>
-    <div id="snd">
-      <div class="row"><button id="sndback" aria-label="Назад на 5 секунд">−5 с</button><button id="sndplay">▶ Играть</button><button id="sndfwd" aria-label="Вперёд на 5 секунд">+5 с</button><span id="sndtime">0:00</span></div>
-      <input id="sndseek" type="range" min="0" max="2928" step="0.1" value="0" aria-label="Позиция в записи">
-      <div id="sndmsg" class="note" role="status">Нажми на любую строчку сценария, и запись включится с неё.</div>
-      <label class="opt"><input type="checkbox" id="sndtg" checked><span>Слать сигналы актёрам в Telegram</span></label>
-    </div>
-    <div id="heard"></div>
-    <details>
-      <summary>Настройки</summary>
-      <div class="opt">Предупреждать за
-        <select id="ahead"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> реплик</div>
-      <label class="opt"><input type="checkbox" id="onlyEntry"> Сигналить только про выходы (не про каждую реплику)</label>
-      <label class="opt"><input type="checkbox" id="vib" checked> Вибрация</label>
-      <label class="opt"><input type="checkbox" id="beep"> Звуковой сигнал (за кулисами лучше выключить)</label>
-      <p class="note">Держи экран включённым — страница сама просит телефон не гаснуть. Если она «потерялась», нажми на реплику, которую сейчас говорят.</p>
-    </details>
+  <h1>Рождественская история</h1>
     <details id="tgbox">
-      <summary>📨 Уведомления в Telegram (ноутбук играет дорожку — телефон получает)</summary>
+      <summary>Сообщения актёрам в Telegram</summary>
       <ol class="note">
         <li>В Telegram открой @BotFather → /newbot → придумай имя → он пришлёт токен.</li>
         <li>Вставь токен сюда и нажми «Подключить».</li>
@@ -118,9 +56,18 @@ body.snd #script p.nr::after{content:" · нет в записи";font-size:13px
       <div id="tgstate" class="note"></div>
       <div id="tgsubs"></div>
       <div class="opt"><button id="tgtest">Отправить тест</button><button id="tgoff">Отключить</button></div>
+      <div class="opt">Предупреждать за
+        <select id="ahead"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> реплики</div>
+      <label class="opt"><input type="checkbox" id="onlyEntry"> Писать только про выходы, не про каждую реплику</label>
+      <div id="tglog"></div>
     </details>
-    <div id="script"></div>
-  </section>
+  <div id="script"></div>
+</div>
+<div id="snd">
+  <div class="row"><button id="sndzero" aria-label="С начала">⏮</button><button id="sndback" aria-label="Назад на 5 секунд">−5 с</button><button id="sndplay">▶ Играть</button><button id="sndfwd" aria-label="Вперёд на 5 секунд">+5 с</button></div>
+  <input id="sndseek" type="range" min="0" max="2928" step="0.1" value="0" aria-label="Позиция в записи">
+  <div id="sndmsg" class="note" role="status"></div>
+  <div class="row"><label class="opt"><input type="checkbox" id="sndtg" checked><span>Писать в Telegram</span></label><span id="sndtime">0:00</span></div>
 </div>
 
 <script id="text" type="text/plain">
@@ -570,7 +517,6 @@ body.snd #script p.nr::after{content:" · нет в записи";font-size:13px
 ДЖ: Как же я счастлива, что всё же смогла разгадать смысл Рождества, ведь Рождество — это не просто любовь… Это любовь Бога к нам!
 ХОР: ♪ Слава в вышних Богу, мир на земле, для всех людей благоволение…
 </script>
-
 <script src="times.js"></script>
 <script src="app.js"></script>
 </body>
