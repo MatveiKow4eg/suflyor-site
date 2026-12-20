@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0e1a15;--panel:#15261f;--line:#24392f;--ink:#f3eee2;--dim:#9fb1a7;--gold:#f2c14e;--pine:#2f6b4f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:190px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:250px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 14px;background:var(--bg)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
@@ -38,12 +38,20 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
 #sndplay{background:var(--pine);font-weight:600;flex:1}
 #sndtime{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
 #sndseek{display:block;width:100%;height:36px;accent-color:var(--gold)}
-#vol{display:flex;align-items:center;gap:4px;flex:0 1 190px;margin-left:auto}#mute{padding:0 8px;background:none}#sndvol{flex:1;height:36px;accent-color:var(--gold)}
+#vol{display:flex;align-items:center;gap:4px;flex:1}#mute{padding:0 8px;background:none}#sndvol{flex:1;height:36px;accent-color:var(--gold)}
 @media(max-width:480px){#snd .opt span{font-size:13px}#sndtime{font-size:13px!important}}
 #snd .opt{margin:0;font-size:14px;flex-wrap:nowrap}
+.tgrow{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;justify-content:space-between}.tgrow select{padding:4px 6px}
+#pultbar{position:sticky;top:0;z-index:6;background:#12382a;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top));text-align:center;font-size:15px;font-weight:600}
+.lost #pultbar{background:#5c1f16}.lost #snd{opacity:.6}
+.pult #pultbox,.pult #tgbox ol,.pult #tgtoken,.pult #tgconnect,.pult #tgoff{display:none}
+#pultqr{width:min(260px,100%);border-radius:12px;overflow:hidden;background:#fff}#pultqr svg{display:block;width:100%;height:auto}
+#pulturl{flex:1 1 200px;font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div id="pultbar" role="status" hidden></div>
 <div class="wrap">
   <h1>Рождественская история</h1>
     <details id="tgbox">
@@ -58,10 +66,19 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
       <div id="tgstate" class="note"></div>
       <div id="tgsubs"></div>
       <div class="opt"><button id="tgtest">Отправить тест</button><button id="tgoff">Отключить</button></div>
-      <div class="opt">Предупреждать за
-        <select id="ahead"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> реплики</div>
       <label class="opt"><input type="checkbox" id="onlyEntry"> Писать только про выходы, не про каждую реплику</label>
       <div id="tglog"></div>
+    </details>
+    <details id="pultbox">
+      <summary>Пульт с телефона</summary>
+      <button id="pulton">Включить пульт</button>
+      <div id="pultinfo" hidden>
+        <div id="pultstate"></div>
+        <p class="note">Наведи камеру телефона на код. Откроется эта же страница, и всё, что нажмёшь на телефоне, произойдёт на ноутбуке. Звук играет только на ноутбуке, вкладку на нём не закрывай.</p>
+        <div id="pultqr"></div>
+        <div class="opt"><input id="pulturl" readonly aria-label="Ссылка на пульт"><button id="pultcopy">Скопировать ссылку</button></div>
+        <div class="opt"><button id="pultnew">Новая ссылка (старая перестанет работать)</button><button id="pultoff">Выключить пульт</button></div>
+      </div>
     </details>
   <div id="script"></div>
 </div>
@@ -69,7 +86,8 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
   <div class="row"><button id="sndzero" aria-label="С начала">⏮</button><button id="sndback" aria-label="Назад на 5 секунд">−5 с</button><button id="sndplay">▶ Играть</button><button id="sndfwd" aria-label="Вперёд на 5 секунд">+5 с</button></div>
   <input id="sndseek" type="range" min="0" max="2928" step="0.1" value="0" aria-label="Позиция в записи">
   <div id="sndmsg" class="note" role="status"></div>
-  <div class="row"><label class="opt"><input type="checkbox" id="sndtg" checked><span>Telegram</span></label><label id="vol" title="Громкость"><button id="mute" type="button" aria-label="Выключить звук">🔊</button><input id="sndvol" type="range" min="0" max="100" value="100" aria-label="Громкость"></label><span id="sndtime">0:00</span></div>
+  <div class="row"><label id="vol" title="Громкость"><button id="mute" type="button" aria-label="Выключить звук">🔊</button><input id="sndvol" type="range" min="0" max="100" value="100" aria-label="Громкость"></label><span id="sndtime">0:00</span></div>
+  <div class="row tgrow"><label class="opt"><input type="checkbox" id="sndtg" checked><span>Telegram</span></label><label class="opt ah">сигнал за <select id="ahead"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20</option></select> реплик</label></div>
 </div>
 
 <script id="text" type="text/plain">
@@ -520,6 +538,9 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
 ХОР: ♪ Слава в вышних Богу, мир на земле, для всех людей благоволение…
 </script>
 <script src="times.js"></script>
+<script src="mqtt.min.js"></script>
+<script src="qrcode.js"></script>
+<script src="link.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
