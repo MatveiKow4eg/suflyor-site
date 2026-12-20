@@ -1,6 +1,6 @@
 // Связь ноутбука и телефона через открытые MQTT-серверы. Сообщения зашифрованы ключом из ссылки пульта (AES-GCM),
-// серверы видят только шифр. Серверов два: если один недоступен, работает второй.
-const PULT_SERVERS=globalThis.PULT_SERVERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+// серверы видят только шифр. Серверов три, хватает любого одного; последний — через обычный порт 443, если сеть закрывает остальные.
+const PULT_SERVERS=globalThis.PULT_SERVERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const newPultKey=()=>b64(crypto.getRandomValues(new Uint8Array(16)));
