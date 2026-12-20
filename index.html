@@ -36,8 +36,10 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
 #snd{position:fixed;z-index:5;left:max(8px,calc(50% - 372px));right:max(8px,calc(50% - 372px));bottom:calc(8px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 -6px 24px #0009}
 #snd .row{display:flex;gap:8px;align-items:center}
 #sndplay{background:var(--pine);font-weight:600;flex:1}
-#sndtime{font-variant-numeric:tabular-nums;font-size:15px;margin-left:auto;white-space:nowrap}
+#sndtime{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
 #sndseek{display:block;width:100%;height:36px;accent-color:var(--gold)}
+#vol{display:flex;align-items:center;gap:4px;flex:0 1 190px;margin-left:auto}#mute{padding:0 8px;background:none}#sndvol{flex:1;height:36px;accent-color:var(--gold)}
+@media(max-width:480px){#snd .opt span{font-size:13px}#sndtime{font-size:13px!important}}
 #snd .opt{margin:0;font-size:14px;flex-wrap:nowrap}
 </style>
 </head>
@@ -67,7 +69,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
   <div class="row"><button id="sndzero" aria-label="С начала">⏮</button><button id="sndback" aria-label="Назад на 5 секунд">−5 с</button><button id="sndplay">▶ Играть</button><button id="sndfwd" aria-label="Вперёд на 5 секунд">+5 с</button></div>
   <input id="sndseek" type="range" min="0" max="2928" step="0.1" value="0" aria-label="Позиция в записи">
   <div id="sndmsg" class="note" role="status"></div>
-  <div class="row"><label class="opt"><input type="checkbox" id="sndtg" checked><span>Писать в Telegram</span></label><span id="sndtime">0:00</span></div>
+  <div class="row"><label class="opt"><input type="checkbox" id="sndtg" checked><span>Telegram</span></label><label id="vol" title="Громкость"><button id="mute" type="button" aria-label="Выключить звук">🔊</button><input id="sndvol" type="range" min="0" max="100" value="100" aria-label="Громкость"></label><span id="sndtime">0:00</span></div>
 </div>
 
 <script id="text" type="text/plain">

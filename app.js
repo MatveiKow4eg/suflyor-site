@@ -72,6 +72,11 @@ $('sndplay').onclick=()=>a.paused?play():a.pause();
 $('sndback').onclick=()=>jump(now()-5);$('sndfwd').onclick=()=>jump(now()+5);$('sndzero').onclick=()=>{jump(0);scrollTo({top:0})};
 $('sndseek').oninput=e=>{drag=true;$('sndtime').textContent=mmss(+e.target.value)+' / '+mmss(DUR)};
 $('sndseek').onchange=e=>{drag=false;jump(+e.target.value)};
+let vol=store.get('vol',100),muted=false;
+function setVol(){a.volume=vol/100;a.muted=muted||vol===0;$('sndvol').value=muted?0:vol;$('mute').textContent=a.muted?'🔇':vol<50?'🔉':'🔊';$('mute').setAttribute('aria-label',a.muted?'Включить звук':'Выключить звук')}
+$('sndvol').oninput=e=>{vol=+e.target.value;muted=false;store.set('vol',vol);setVol()};
+$('mute').onclick=e=>{e.preventDefault();if(a.muted){muted=false;if(!vol)vol=100}else muted=true;store.set('vol',vol);setVol()};
+setVol();
 a.onloadedmetadata=()=>{a.currentTime=want};
 a.onplay=a.onpause=()=>{$('sndplay').textContent=a.paused?'▶ Играть':'⏸ Пауза';if(a.paused){store.set('time',now());wake?.release().catch(()=>{});wake=null}else{wakeOn();tgCheck();tick()}};
 a.onwaiting=()=>{$('sndmsg').textContent='Загружаю запись…'};
